@@ -69,4 +69,29 @@ https://forum.typst.app/t/how-to-conditionally-enable-equation-numbering-for-lab
 #let eqref(label) = link(label)[(#ref(label, supplement: none))]
 ```
 
+---
+
+Nested alignment (buggy on obsidian and maybe website(?))
+
+https://github.com/typst/typst/issues/7969#issuecomment-4130257502
+
+```
+#let vbu(it) = $bold(upright(it))$
+$
+  & (delta S [Phi_(n,S)^h (Phi_(S,S)^h,pi),"traces"(Phi_(S,S)^h,pi),Phi_(S,S)^h,pi])/(delta Phi_(S,S)^h (eta', vbu(k))) \
+  = & integral dif eta' integral_(vbu(k)') #block($ (&sum_(n=0)^(S-1) cancel((delta S[Phi_(n,S)^h, "traces", Phi_(S,S)^h, pi])/(delta Phi_(n,S)^h (eta', vbu(k)'))) (delta Phi_(n,S)^h (Phi_(S,S)^h,pi) (eta', vbu(k)'))/(delta Phi_(S,S)^h (eta, vbu(k))) \
+    + & cancel((delta S[Phi_(n,S)^h, "traces", Phi_(S,S)^h, pi])/(delta ("traces") (eta', vbu(k)'))) (delta"traces"(Phi_(S,S)^h,pi) (eta', vbu(k)'))/(delta Phi_(S,S)^h (eta, vbu(k)))) + (delta S[Phi_(n,S)^h, "traces", Phi_(S,S)^h, pi])/(delta Phi_(S,S)^h (eta, vbu(k))) $)
+$
+```
+
+$$
+#let vbu(it) = $bold(upright(it))$
+
+  & (delta S [Phi_(n,S)^h (Phi_(S,S)^h,pi),"traces"(Phi_(S,S)^h,pi),Phi_(S,S)^h,pi])/(delta Phi_(S,S)^h (eta', vbu(k))) \
+  = & integral dif eta' integral_(vbu(k)') #align(bottom, block($ (&sum_(n=0)^(S-1) cancel((delta S[Phi_(n,S)^h, "traces", Phi_(S,S)^h, pi])/(delta Phi_(n,S)^h (eta', vbu(k)'))) (delta Phi_(n,S)^h (Phi_(S,S)^h,pi) (eta', vbu(k)'))/(delta Phi_(S,S)^h (eta, vbu(k))) \
+    + & cancel((delta S[Phi_(n,S)^h, "traces", Phi_(S,S)^h, pi])/(delta ("traces") (eta', vbu(k)'))) (delta"traces"(Phi_(S,S)^h,pi) (eta', vbu(k)'))/(delta Phi_(S,S)^h (eta, vbu(k)))) + (delta S[Phi_(n,S)^h, "traces", Phi_(S,S)^h, pi])/(delta Phi_(S,S)^h (eta, vbu(k))) $))
+$$
+
+Source: an excerpt from [arXiv:2509.08888](https://arxiv.org/abs/2509.08888).
+
 ## References
