@@ -71,7 +71,7 @@ https://forum.typst.app/t/how-to-conditionally-enable-equation-numbering-for-lab
 
 ---
 
-Nested alignment (buggy on obsidian and maybe website(?))
+Nested alignment (broken on obsidian and website
 
 https://github.com/typst/typst/issues/7969#issuecomment-4130257502
 
@@ -93,5 +93,44 @@ $$
 $$
 
 Source: an excerpt from [arXiv:2509.08888](https://arxiv.org/abs/2509.08888).
+
+---
+
+LaTeX's `\cancelto` equivalent
+
+```
+#let cancelto(body, to, scale: 1.0, pad-x: 0.5em, pad-top: 0.75em) = context {
+  let _body = math.equation(block: true, body)
+  let dims = measure(_body)
+  let w = dims.width.pt() + pad-x.to-absolute().pt()
+  let h = dims.height.pt() + pad-top.to-absolute().pt()
+
+  let diag = calc.sqrt(w * w + h * h) * 1pt
+  let angle = calc.atan2(w, -h)
+  let arrow-len = diag * scale
+  let half-len = arrow-len / 2
+
+  // Arrowhead tip offset from center + horizon
+  let tip-dx = (half-len + 4pt) * calc.cos(angle)
+  let tip-dy = (half-len + 4pt) * calc.sin(angle)
+
+  box(
+    inset: (right: pad-x, top: pad-top),
+    {
+      $math.display(body)$
+      place(
+        center + horizon,
+        rotate(angle, math.stretch(sym.arrow.r, size: arrow-len)),
+      )
+      place(
+        center + horizon,
+        dx: tip-dx,
+        dy: tip-dy,
+        text(0.75em, to),
+      )
+    },
+  )
+}
+```
 
 ## References
